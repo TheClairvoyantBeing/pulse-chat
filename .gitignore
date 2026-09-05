@@ -43,3 +43,21 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Standard repository hygiene
+.vscode/
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+build/
+out/
+target/
+coverage/
+htmlcov/
+.venv/
+venv/
+env/
+.env
+.env.*
+reviews.md

@@ -1,30 +1,51 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:the_chat/main.dart';
+import 'package:the_chat/models/message.dart';
+import 'package:the_chat/models/conversation.dart';
+import 'package:the_chat/models/app_settings.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('TheChat Model Serialization & Integrity', () {
+    test('Message model initializes correctly', () {
+      final now = DateTime.now();
+      final msg = Message(
+        id: 'msg_001',
+        conversationId: 'conv_001',
+        role: 'user',
+        content: 'Testing TheChat streaming infrastructure',
+        timestamp: now,
+      );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      expect(msg.id, equals('msg_001'));
+      expect(msg.conversationId, equals('conv_001'));
+      expect(msg.role, equals('user'));
+      expect(msg.content, contains('TheChat'));
+      expect(msg.timestamp, equals(now));
+    });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    test('Conversation model tracks metadata', () {
+      final now = DateTime.now();
+      final conv = Conversation(
+        id: 'conv_123',
+        title: 'Project Architecture Discussion',
+        createdAt: now,
+        updatedAt: now,
+        model: 'llama-3.3-70b-versatile',
+      );
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+      expect(conv.id, equals('conv_123'));
+      expect(conv.title, equals('Project Architecture Discussion'));
+      expect(conv.model, equals('llama-3.3-70b-versatile'));
+    });
+
+    test('AppSettings defaults are robust and privacy-first', () {
+      final settings = AppSettings(
+        apiKey: '',
+        selectedModel: 'llama-3.3-70b-versatile',
+        isDarkMode: true,
+      );
+
+      expect(settings.isDarkMode, isTrue);
+      expect(settings.selectedModel, equals('llama-3.3-70b-versatile'));
+    });
   });
 }

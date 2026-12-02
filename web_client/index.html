@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseChat Studio — Enterprise Conversational AI</title>
+  <!-- Google Fonts & CDN dependencies -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Highlight.js for Code Highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hljs-theme">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <!-- Marked.js for Markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- DOMPurify for XSS Protection -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.9/purify.min.js"></script>
+  <!-- Application CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <button class="btn-new-chat" id="btn-new-chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <span>New Chat</span>
+        </button>
+      </div>
+
+      <div class="sidebar-search">
+        <input type="text" id="conversation-search" placeholder="Search conversations..." />
+      </div>
+
+      <div class="conversation-list" id="conversation-list">
+        <!-- Injected dynamically via chat.js -->
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn-settings" id="btn-open-settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </button>
+        <button class="btn-theme-toggle" id="btn-theme-toggle" title="Toggle Dark/Light Mode">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Stage -->
+    <main class="main-content">
+      <!-- Navbar -->
+      <header class="top-nav">
+        <button class="btn-sidebar-toggle" id="btn-sidebar-toggle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="brand">
+          <span class="brand-pulse"></span>
+          <span class="brand-title">PulseChat Studio</span>
+        </div>
+        <div class="model-picker">
+          <select id="model-select">
+            <option value="llama-3.3-70b-versatile">Llama 3.3 70B (Groq Fast)</option>
+            <option value="mixtral-8x7b-32768">Mixtral 8x7B (Groq)</option>
+            <option value="ollama-local">Local Ollama (localhost:11434)</option>
+            <option value="neural-mock">Pulse Engine (Interactive Mode)</option>
+          </select>
+        </div>
+        <div class="export-actions">
+          <button class="btn-icon" id="btn-export-chat" title="Export Chat to Markdown">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Message Thread -->
+      <div class="chat-container" id="chat-container">
+        <div class="welcome-screen" id="welcome-screen">
+          <div class="welcome-icon">⚡</div>
+          <h2>Welcome to PulseChat Studio</h2>
+          <p>Real-time Server-Sent Events (SSE) streaming with sliding context budget optimization and SQLite persistence.</p>
+          <div class="quick-prompts">
+            <button class="quick-prompt-card" data-prompt="Explain binary search with clean Python code">
+              <span class="card-tag">Algorithms</span>
+              <span class="card-text">Binary search implementation with Python</span>
+            </button>
+            <button class="quick-prompt-card" data-prompt="How do I reduce audio latency in mobile apps using Oboe and C++ NEON?">
+              <span class="card-tag">Audio DSP</span>
+              <span class="card-text">Sub-10ms audio latency using Oboe and SIMD</span>
+            </button>
+            <button class="quick-prompt-card" data-prompt="Compare SQLite FTS5 vs Vector search with RRF">
+              <span class="card-tag">Databases</span>
+              <span class="card-text">Hybrid BM25 and Vector Search with RRF</span>
+            </button>
+          </div>
+        </div>
+        <div class="messages-list" id="messages-list">
+          <!-- Injected via chat.js -->
+        </div>
+      </div>
+
+      <!-- Live Speed Floating Indicator -->
+      <div class="stream-stats" id="stream-stats" style="display: none;">
+        <span class="stat-badge" id="speed-badge">⚡ 0 tok/s</span>
+        <span class="stat-badge" id="tokens-badge">0 tokens</span>
+        <span class="stat-badge" id="latency-badge">0 ms</span>
+      </div>
+
+      <!-- Input Stage -->
+      <div class="input-container">
+        <div class="input-card">
+          <textarea id="prompt-input" rows="1" placeholder="Type a message or paste code... (Shift+Enter for newline)"></textarea>
+          <button class="btn-send" id="btn-send" title="Send Message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </div>
+        <div class="input-subtext">PulseChat Studio • Enterprise Streaming Engine • Built with FastAPI & SSE</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settings-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>PulseChat Settings</h3>
+        <button class="btn-close-modal" id="btn-close-settings">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="input-groq-key">Groq API Key (Optional for cloud acceleration)</label>
+          <input type="password" id="input-groq-key" placeholder="gsk_..." />
+          <small>Get a free ultra-fast key at console.groq.com. Stored locally in browser.</small>
+        </div>
+        <div class="form-group">
+          <label for="input-ollama-url">Local Ollama Endpoint</label>
+          <input type="text" id="input-ollama-url" value="http://localhost:11434" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="btn-save-settings">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Client Script -->
+  <script src="js/chat.js"></script>
+</body>
+</html>

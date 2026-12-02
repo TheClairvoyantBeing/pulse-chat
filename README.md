@@ -78,6 +78,20 @@ lib/
 └── screens/               # UI screens (Home, Settings)
 ```
 
+## 🌐 FastAPI SSE Server & Web Client (Merged from PulseChat)
+
+In addition to the cross-platform Flutter app (`lib/`), this repository includes a lightweight Python SSE backend (`server/`) and browser client (`web_client/`) supporting Groq, Ollama, OpenAI-compatible APIs, and SQLite WAL persistence:
+
+```bash
+# Windows
+run.bat
+
+# Linux / macOS
+chmod +x run.sh && ./run.sh
+```
+
+Then open `http://127.0.0.1:8000` in your browser.
+
 ## 📖 Documentation
 
 - [Setup Guide](docs/SETUP.md) — Installation and prerequisites

@@ -60,4 +60,8 @@ venv/
 env/
 .env
 .env.*
+!.env.example
 reviews.md
+*.db
+*.db-wal
+*.db-shm
